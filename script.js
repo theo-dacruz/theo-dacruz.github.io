@@ -32,16 +32,25 @@ filterBtns.forEach((btn) => {
 // Contenu des fiches détaillées (modale)
 const projectDetails = {
   sodicam: {
-    title: "Automatisation d'un reporting hebdomadaire réseau",
+    title: "Reporting hebdomadaire automatisé — Sodicam 2 (Renault Group)",
     body: `
-      <p><strong>Contexte :</strong> Renault Group — Sodicam 2 (étude de cas anonymisée, aucune donnée confidentielle).</p>
-      <p><strong>Problème :</strong> Regrouper chaque semaine les informations destinées au réseau commercial terrain demandait un traitement manuel répétitif.</p>
+      <p><strong>Le besoin métier :</strong> Chaque semaine, le réseau terrain (MRAV, RTAS, etc.) doit recevoir un magazine PDF synthétisant les actions, informations et suivis de la semaine. Avant l'automatisation, la collecte, le tri par cible et la mise en page prenaient un temps considérable.</p>
+
+      <p><strong>La solution mise en place :</strong> Un outil centralisé sous Excel (<code>.xlsm</code>) qui structure le flux de bout en bout :</p>
       <ul>
-        <li><strong>Collecte :</strong> Export depuis Salesforce et extraction automatisée depuis une page SharePoint.</li>
-        <li><strong>Traitement :</strong> Nettoyage, tri et structuration automatique dans Excel.</li>
-        <li><strong>Restitution :</strong> Préparation d'un support PDF hebdomadaire prêt à diffuser.</li>
+        <li><strong>Collecte &amp; structuration :</strong> Extraction des données hebdomadaires (SharePoint / exports Salesforce) via <strong>Power Query</strong> vers une table dédiée (<em>Hebdos</em>).</li>
+        <li><strong>Tableau de bord de pilotage :</strong> Sélection de la semaine et de l'année, compteurs dynamiques (Actions / Infos / Suivis) et graphiques de répartition pour les périmètres MRAV et RTAS.</li>
+        <li><strong>Génération automatique des PowerPoint (VBA) :</strong> Des macros lisent la table filtrée par semaine/année/cible et injectent automatiquement titres, contenus et liens hypertextes dans les modèles PowerPoint grâce à un système de balises (<code>&lt;&lt;NS&gt;&gt;</code>, <code>&lt;&lt;Titre_Act&gt;&gt;</code>, <code>&lt;&lt;PJ_Inf&gt;&gt;</code>, etc.). Il suffit ensuite de vérifier la mise en page et d'exporter en PDF.</li>
+        <li><strong>Préparation des e-mails Outlook (VBA) :</strong> Création en un clic des brouillons d'envoi (objet, destinataires, texte à puces, liens) tout en conservant la signature par défaut.</li>
+        <li><strong>Moteur de recherche interne (VBA) :</strong> Fonction personnalisée <code>FiltreIntelligent</code> permettant de retrouver n'importe quel ancien message par semaine, année, cible et mots-clés multiples dans l'onglet <em>HistoriqueMAG</em>.</li>
       </ul>
-      <p><strong>Outils :</strong> Excel, Salesforce, SharePoint.</p>
+
+      <p><strong>Démo portfolio (anonymisée &amp; portable) :</strong> Pour respecter la confidentialité de l'entreprise, les connexions SharePoint, les adresses e-mail internes et les chemins locaux ont été retirés. Les macros utilisent désormais des chemins dynamiques (<code>ThisWorkbook.Path</code>) et un jeu de données fictif pour que l'outil fonctionne sur n'importe quel poste.</p>
+
+      <p style="margin-top: 1rem;">
+        <a href="Demo_Mag_Auto_Portfolio.zip" download class="btn-primary">Télécharger la démo (.zip)</a>
+      </p>
+      <p class="hint">Extraire les 3 fichiers (.xlsm + 2 modèles .pptx) dans le même dossier avant d'ouvrir Excel.</p>
     `
   },
   alpine: {
