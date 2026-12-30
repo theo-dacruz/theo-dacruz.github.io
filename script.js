@@ -76,6 +76,11 @@ const projectDetails = {
         <li>Alignement entre les différents profils techniques et marketing.</li>
         <li>Suivi de l'avancement, arbitrage des priorités et respect de la deadline.</li>
       </ul>
+      <video controls playsinline style="width: 100%; border-radius: 8px; margin-top: 1rem;">
+        <source src="demo-marbrier.mp4" type="video/mp4">
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <p class="hint">Aperçu vidéo du site (l'hébergement d'origine étant amené à être résilié par le propriétaire).</p>
     `
   }
 };
