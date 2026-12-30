@@ -12,8 +12,9 @@
   --text: #0a0a0a;
   --text-inv: #ffffff;
   --muted: #62625d;
-  --accent: #0a0a0a;
-  --dot: #16a34a;
+  --accent: #7a1322;        /* Bordeaux sport auto (jour) */
+  --accent-hover: #5e0e1a;
+  --dot: #7a1322;
   --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -28,8 +29,9 @@
   --text: #f4f4f2;
   --text-inv: #0a0a0b;
   --muted: #98989f;
-  --accent: #f4f4f2;
-  --dot: #22c55e;
+  --accent: #b82e45;        /* Bordeaux plus lumineux pour rester lisible sur noir */
+  --accent-hover: #d13d55;
+  --dot: #b82e45;
 }
 
 /* RESET */
