@@ -62,6 +62,9 @@ const projectDetails = {
         <li>Cadrage du sujet, découpage des tâches et suivi du planning.</li>
         <li>Coordination des intervenants et gestion des aléas jusqu'à la livraison finale.</li>
       </ul>
+      <p style="margin-top: 1rem;">
+        <a href="https://youtu.be/UHIsexxL_8U" target="_blank" rel="noopener noreferrer" class="btn-primary">Regarder le reportage sur YouTube</a>
+      </p>
     `
   },
   marbrier: {
