@@ -1,20 +1,70 @@
-// Navigation par onglets (style dashboard)
-const navItems = document.querySelectorAll('.nav-item');
-const panels = document.querySelectorAll('.panel');
+// =========================================================
+// MODE JOUR / NUIT (Jour par défaut + mémorisation)
+// =========================================================
+const htmlEl = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
 
-navItems.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const target = btn.dataset.target;
-    navItems.forEach((b) => b.classList.remove('active'));
-    panels.forEach((p) => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(target).classList.add('active');
+const applyTheme = (theme) => {
+  htmlEl.setAttribute('data-theme', theme);
+  themeIcon.textContent = theme === 'dark' ? '☀' : '☾';
+  localStorage.setItem('td-theme', theme);
+};
+
+const savedTheme = localStorage.getItem('td-theme') || 'light';
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+  const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+});
+
+// =========================================================
+// BARRE DE PROGRESSION DE SCROLL + LIEN ACTIF DU HEADER
+// =========================================================
+const scrollProgress = document.getElementById('scrollProgress');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  scrollProgress.style.width = `${pct}%`;
+
+  let current = 'overview';
+  sections.forEach((sec) => {
+    if (scrollTop >= sec.offsetTop - 180) {
+      current = sec.id;
+    }
+  });
+  navLinks.forEach((link) => {
+    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
   });
 });
 
-// Filtre des projets
+// =========================================================
+// APPARITION FLUIDE AU SCROLL
+// =========================================================
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+// =========================================================
+// FILTRE DES PROJETS
+// =========================================================
 const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
+const projectRows = document.querySelectorAll('.project-row');
 
 filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -22,14 +72,16 @@ filterBtns.forEach((btn) => {
     filterBtns.forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
 
-    projectCards.forEach((card) => {
-      const show = filter === 'all' || card.dataset.category === filter;
-      card.style.display = show ? 'block' : 'none';
+    projectRows.forEach((row) => {
+      const show = filter === 'all' || row.dataset.category === filter;
+      row.style.display = show ? 'grid' : 'none';
     });
   });
 });
 
-// Contenu des fiches détaillées (modale)
+// =========================================================
+// CONTENU DES FICHES DÉTAILLÉES (MODALE)
+// =========================================================
 const projectDetails = {
   sodicam: {
     title: "Reporting hebdomadaire automatisé — Sodicam 2 (Renault Group)",
@@ -47,7 +99,7 @@ const projectDetails = {
 
       <p><strong>Démo portfolio (anonymisée &amp; portable) :</strong> Pour respecter la confidentialité de l'entreprise, les connexions SharePoint, les adresses e-mail internes et les chemins locaux ont été retirés. Les macros utilisent désormais des chemins dynamiques (<code>ThisWorkbook.Path</code>) et un jeu de données fictif pour que l'outil fonctionne sur n'importe quel poste.</p>
 
-      <p style="margin-top: 1rem;">
+      <p style="margin-top: 1.25rem;">
         <a href="Demo_Mag_Auto_Portfolio.zip" download class="btn-primary">Télécharger la démo (.zip)</a>
       </p>
       <p class="hint">Extraire les 3 fichiers (.xlsm + 2 modèles .pptx) dans le même dossier avant d'ouvrir Excel.</p>
@@ -62,7 +114,7 @@ const projectDetails = {
         <li>Cadrage du sujet, découpage des tâches et suivi du planning.</li>
         <li>Coordination des intervenants et gestion des aléas jusqu'à la livraison finale.</li>
       </ul>
-      <p style="margin-top: 1rem;">
+      <p style="margin-top: 1.25rem;">
         <a href="https://youtu.be/UHIsexxL_8U" target="_blank" rel="noopener noreferrer" class="btn-primary">Regarder le reportage sur YouTube</a>
       </p>
     `
@@ -76,7 +128,7 @@ const projectDetails = {
         <li>Alignement entre les différents profils techniques et marketing.</li>
         <li>Suivi de l'avancement, arbitrage des priorités et respect de la deadline.</li>
       </ul>
-      <video controls playsinline style="width: 100%; border-radius: 8px; margin-top: 1rem;">
+      <video controls playsinline style="width: 100%; margin-top: 1rem; border: 1px solid var(--border);">
         <source src="demo-marbrier.mp4" type="video/mp4">
         Votre navigateur ne prend pas en charge la lecture vidéo.
       </video>
@@ -96,13 +148,18 @@ document.querySelectorAll('.open-modal').forEach((btn) => {
     modalBody.innerHTML = `<h2>${data.title}</h2>${data.body}`;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   });
 });
 
 const closeModal = () => {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
 };
 
 modalClose.addEventListener('click', closeModal);
 modal.querySelector('.modal-backdrop').addEventListener('click', closeModal);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+});
